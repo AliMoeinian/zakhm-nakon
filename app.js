@@ -79,12 +79,42 @@
     // 2. QUICK TRIAGE QUESTIONS (6)
     // =========================================================
     const QUICK_QUESTIONS = [
-      { id: 'q1', dim: 'تناسب وظیفه', redFlag: true, text: 'بیشتر سؤال‌های کاربرهات طوریه که با جست‌وجو، فیلتر یا یه صفحهٔ سؤال‌های پرتکرار جواب نمی‌گیرن؟' },
-      { id: 'q2', dim: 'حجم و اقتصاد', redFlag: false, text: 'صرفه‌جویی در زمان پاسخ‌گویی به هزینهٔ ساخت و نگهداری بات می‌ارزه؟' },
-      { id: 'q3', dim: 'آمادگی داده', redFlag: true, text: 'جواب‌های درست و قوانین کارت جایی ثبت شدن و به‌روزن؟' },
-      { id: 'q4', dim: 'ریسک خطا', redFlag: true, text: 'اگه بات اشتباه کنه، راهی داری که جلوی آسیب جدی به مشتری یا کسب‌وکارت رو بگیری؟' },
-      { id: 'q5', dim: 'محدودهٔ کار', redFlag: false, text: 'برای شروع، یه کار مشخص و محدود برای بات در نظر گرفتی؟' },
-      { id: 'q6', dim: 'وصل شدن به اپراتور انسانی', redFlag: true, text: 'کسی هست که گفت‌وگوی ناموفق رو تحویل بگیره و خطاها رو پیگیری کنه؟' }
+      {
+        id: 'q1', dim: 'تناسب وظیفه', redFlag: true,
+        text: 'توی نمونه‌های واقعی کاربرهات دیدی که جست‌وجو، فیلتر یا صفحهٔ سؤال‌های پرتکرار جوابشون رو نمی‌ده و باید چند سؤال پشت‌سرهم ازشون بپرسی؟',
+        hint: 'چند تیکت یا پیام آخر کاربرهات رو نگاه کن. اگه راه ساده‌تر مثل فیلتر، جست‌وجوی بهتر یا متن راهنما هنوز جواب می‌ده، فعلاً گفت‌وگو لازم نیست.',
+        source: 'Task–Technology Fit • NN/g'
+      },
+      {
+        id: 'q2', dim: 'حجم و اقتصاد', redFlag: false,
+        text: 'یه برآورد داری که چقدر زمان یا هزینه صرفه‌جویی می‌شه و در برابرش هزینهٔ ساخت، سرویس و نگهداری بات چقدره؟',
+        hint: 'زمان پاسخ‌گویی فعلی و تعداد درخواست‌های ماهانه رو برآورد کن؛ هزینهٔ مدل، به‌روزرسانی جواب‌ها و بررسی خطاها رو هم داخل حساب بیار.',
+        source: 'QJE 2025 • CFPB'
+      },
+      {
+        id: 'q3', dim: 'آمادگی داده', redFlag: true,
+        text: 'جواب‌های درست و قوانین کاریت یه جای مشخص ثبت شده و یه نفر مسئول به‌روز نگه داشتنشونه (نه فقط توی ذهن کارمندها)؟',
+        hint: 'بات باید از منبع قابل ارجاع جواب بده. برای سؤال‌های پرتکرار، جواب تأییدشده و تاریخ آخرین به‌روزرسانی رو مشخص کن.',
+        source: 'NIST AI RMF • Google PAIR'
+      },
+      {
+        id: 'q4', dim: 'ریسک خطا', redFlag: true,
+        text: 'اگه بات جواب اشتباه بده، یه لایهٔ کنترل (تأیید انسان، سقف اختیار یا ارجاع به کارشناس) جلوی ضرر جدی مالی، حقوقی یا جانی رو می‌گیره؟',
+        hint: 'برای کارهای پرخطر مثل برگشت پول، تغییر سفارش یا توصیهٔ پزشکی/حقوقی، مشخص کن چه کسی باید قبل از اقدام جواب رو تأیید کنه.',
+        source: 'OWASP LLM06 • Dietvorst et al.'
+      },
+      {
+        id: 'q5', dim: 'محدودهٔ کار', redFlag: false,
+        text: 'برای نسخهٔ اول، یه کار کوچک و مشخص انتخاب کردی که اگه خراب شد، برگشتش راحت و کم‌خطر باشه؟',
+        hint: 'به‌جای «همه‌کاره»، یه وظیفهٔ روشن انتخاب کن؛ مثلاً پیدا کردن جواب از یک راهنمای مشخص، بدون دسترسی به تغییر سفارش یا پرداخت.',
+        source: 'OWASP LLM06 • Google PAIR'
+      },
+      {
+        id: 'q6', dim: 'وصل شدن به اپراتور انسانی', redFlag: true,
+        text: 'کسی هست که گفت‌وگوی ناموفق رو تحویل بگیره و از خطاها برای اصلاح بات استفاده کنه؟',
+        hint: 'یه مسیر روشن برای رسیدن به پشتیبان انسانی بذار و مشخص کن چه کسی مکالمه‌های ناموفق رو بررسی و پیگیری می‌کنه.',
+        source: 'GOV.UK Chat • CFPB'
+      }
     ];
 
     // =========================================================
@@ -100,51 +130,231 @@
     };
 
     const CORE_QUESTIONS = [
-      { id: 'c1', dim: 'ttf', redFlag: false, text: 'با دیدن رفتار کاربرها مطمئن شدی که حتی با منو و فیلتر مناسب، پیدا کردن جواب بین متن‌ها براشون سخته؟' },
-      { id: 'c2', dim: 'ttf', redFlag: true, text: 'کاربر این کار رو با گفت‌وگو راحت‌تر از فرم یا جست‌وجو انجام می‌ده؟' },
-      { id: 'c3', dim: 'roi', redFlag: false, text: 'راه‌های ارزون‌تر مثل بهبود جست‌وجو یا جواب‌های آماده رو امتحان کردی و هنوز مشکل باقیه؟' },
-      { id: 'c4', dim: 'roi', redFlag: false, text: 'سودی که انتظار داری، هزینهٔ سرویس، به‌روزرسانی و رفع خطا رو پوشش می‌ده؟' },
-      { id: 'c5', dim: 'data', redFlag: true, text: 'بات برای جواب دادن به یه منبع مکتوب و قابل اعتماد دسترسی داره؟' },
-      { id: 'c6', dim: 'data', redFlag: false, text: 'مسئول به‌روزرسانی اطلاعات مشخصه و تناقض بین منابع رو برطرف می‌کنه؟' },
-      { id: 'c7', dim: 'risk', redFlag: true, text: 'می‌تونی جلوی خسارت جدی مالی، حقوقی یا جانی ناشی از جواب اشتباه رو بگیری؟' },
-      { id: 'c8', dim: 'risk', redFlag: false, text: 'کاربر از همون اول می‌فهمه با بات حرف می‌زنه و می‌دونه چه کارهایی ازش برمیاد؟' },
-      { id: 'c9', dim: 'tech', redFlag: false, text: 'می‌تونی نسخهٔ اول رو بدون دسترسی به کارهای حساسی مثل تغییر سفارش یا برگشت پول بسازی؟' },
-      { id: 'c10', dim: 'tech', redFlag: false, text: 'برای نگهداری بات و رفع اشکال به نیروی فنی دسترسی داری؟' },
-      { id: 'c11', dim: 'ops', redFlag: false, text: 'می‌تونی قبل از انتشار، جواب بات رو با جواب درستِ سؤال‌های واقعی کاربرها مقایسه کنی؟' },
-      { id: 'c12', dim: 'ops', redFlag: false, text: 'برای بررسی منظم مکالمه‌های ناموفق و اصلاح بات برنامه داری؟' }
+      {
+        id: 'c1', dim: 'ttf', redFlag: false,
+        text: 'رفتار واقعی کاربرهات رو بررسی کردی و دیدی پیدا کردن جواب بین متن‌ها، حتی با منو یا جست‌وجوی بهتر، براشون سخته؟',
+        hint: 'چند پیام یا تیکت واقعی رو باز کن و ببین کاربر کجا گیر می‌کنه؛ اگه با فیلتر یا جست‌وجوی بهتر حل می‌شه، گفت‌وگو لازم نیست.',
+        source: 'Task–Technology Fit • NN/g'
+      },
+      {
+        id: 'c2', dim: 'ttf', redFlag: true,
+        text: 'برای این کار، کاربر گفت‌وگو رو به فرم یا جست‌وجو ترجیح می‌ده؟',
+        hint: 'از رفتار واقعی یا چند مصاحبهٔ کوتاه استفاده کن؛ ترجیح کاربر باید دیده شود، نه فرض ما.',
+        source: 'HCI: Conversational vs Graphical UI'
+      },
+      {
+        id: 'c3', dim: 'roi', redFlag: false,
+        text: 'راه‌های ارزون‌تر (بهبود جست‌وجو، یه فرم کوتاه یا جواب‌های آماده) رو امتحان کردی و مشکل هنوز باقیه؟',
+        hint: 'قبل از ساخت بات، سریع‌ترین جایگزین رو آزمایش کن و زمان حل مشکل رو ثبت کن.',
+        source: 'Google PAIR • CFPB'
+      },
+      {
+        id: 'c4', dim: 'roi', redFlag: false,
+        text: 'یه برآورد اقتصادی داری که صرفه‌جویی زمان/هزینه با هزینهٔ ساخت، سرویس و به‌روزرسانی بات جور درمیاد؟',
+        hint: 'هزینهٔ ماهانهٔ مدل و نگهداری، زمان بررسی جواب‌ها و نرخ خطا رو در یک جدول ساده بنویس.',
+        source: 'QJE 2025 • CFPB'
+      },
+      {
+        id: 'c5', dim: 'data', redFlag: true,
+        text: 'بات برای جواب دادن، به یه منبع مکتوب و تأییدشده دسترسی داره (نه حافظهٔ مدل یا شنیده‌های پراکنده)؟',
+        hint: 'جواب‌ها باید قابل ارجاع به منبع باشن؛ اگه منبع مشخص و به‌روز نیست، اول دانش رو جمع‌آوری کن.',
+        source: 'NIST AI RMF • Trust Calibration 2026'
+      },
+      {
+        id: 'c6', dim: 'data', redFlag: false,
+        text: 'مسئول به‌روزرسانی اطلاعات و رفع تناقض بین منابع مشخصه؟',
+        hint: 'یک نفر یا نقش مشخص رو مسئول به‌روزرسانی کن و بنویس تناقض‌ها چطور بررسی می‌شن.',
+        source: 'NIST AI RMF (Govern)'
+      },
+      {
+        id: 'c7', dim: 'risk', redFlag: true,
+        text: 'می‌تونی جلوی خسارت جدی مالی، حقوقی یا جانی ناشی از جواب اشتباه بات رو بگیری؟',
+        hint: 'برای اقدام‌های پرخطر، تأیید انسانی، سقف اختیار و امکان توقف بات رو در نظر بگیر.',
+        source: 'OWASP LLM06 • Dietvorst et al.'
+      },
+      {
+        id: 'c8', dim: 'risk', redFlag: false,
+        text: 'کاربر از همون اول می‌فهمه با بات حرف می‌زنه و می‌دونه چه کارهایی ازش برمیاد؟',
+        hint: 'شفافیت در شروع گفت‌وگو و بیان محدودیت‌ها، انتظار کاربر رو واقعی‌تر می‌کنه.',
+        source: 'Trust Calibration 2026'
+      },
+      {
+        id: 'c9', dim: 'tech', redFlag: false,
+        text: 'نسخهٔ اول رو می‌تونی بدون دسترسی به کارهای حساس (تغییر سفارش، پرداخت، حذف داده) بسازی؟',
+        hint: 'اصل حداقل دسترسی: بات فقط به چیزی که لازم داره دسترسی داشته باشه و اقدام‌های حساس با تأیید انسان انجام بشه.',
+        source: 'OWASP LLM06 • Google PAIR'
+      },
+      {
+        id: 'c10', dim: 'tech', redFlag: false,
+        text: 'برای نگهداری بات، رفع اشکال و به‌روزرسانی دسترسی‌ها نیروی فنی داری؟',
+        hint: 'برای هر تغییر در منبع، مدل و دسترسی‌ها یه مسیر پشتیبانی و فرد یا تیم مسئول مشخص کن.',
+        source: 'NIST AI RMF (Manage)'
+      },
+      {
+        id: 'c11', dim: 'ops', redFlag: false,
+        text: 'قبل از انتشار، درستی جواب‌های بات رو جدا از رضایت کاربر، با جواب‌های درستِ سؤال‌های واقعی می‌سنجی؟',
+        hint: 'رضایت کاربر و درستی جواب دو چیز جدا هستن؛ نمونه‌های واقعی رو با معیار صحیح و کامل مقایسه کن.',
+        source: 'GOV.UK Chat • QJE 2025'
+      },
+      {
+        id: 'c12', dim: 'ops', redFlag: false,
+        text: 'برای بررسی منظم گفت‌وگوهای ناموفق و اصلاح بات برنامه و مسئول مشخصی داری؟',
+        hint: 'یک بازهٔ منظم (مثلاً هفتگی) برای مرور گفت‌وگوهای ناموفق، ثبت خطاها و برنامهٔ اصلاح تعیین کن.',
+        source: 'NIST AI RMF (Measure) • CFPB'
+      }
     ];
 
     const BRANCH_PERSONAL = [
-      { id: 'p1', dim: 'roi', redFlag: false, text: 'پیام‌های تکراری بخش زیادی از روزت رو می‌گیرن؟' },
-      { id: 'p2', dim: 'ttf', redFlag: false, text: 'از مخاطبات پرسیدی و می‌دونی گفت‌وگو رو به دیدن صفحهٔ تعرفه‌ها و نمونه‌کارها ترجیح می‌دن؟' },
-      { id: 'p3', dim: 'roi', redFlag: false, text: 'می‌تونی هر ماه برای هزینهٔ سرویس و رسیدگی به بات وقت و بودجه بذاری؟' },
-      { id: 'p4', dim: 'risk', redFlag: false, text: 'اگه بات قیمت اشتباه بگه، می‌تونی قبل از توافق با مشتری اصلاحش کنی؟' },
-      { id: 'p5', dim: 'data', redFlag: false, text: 'تعرفه‌ها و شرایط همکاریت به‌اندازه‌ای ثابتن که بتونی اطلاعات بات رو به‌روز نگه داری؟' },
-      { id: 'p6', dim: 'ops', redFlag: true, text: 'مخاطبت اگه گیر کرد، راه مستقیمی برای تماس با خودت داره؟' },
-      { id: 'p7', dim: 'ttf', redFlag: false, text: 'می‌دونی بات دقیقاً قراره کدوم دردسر روزمره‌ات رو کم کنه؟' },
-      { id: 'p8', dim: 'tech', redFlag: false, text: 'در مقایسه با یه فرم کوتاه یا دکمهٔ تماس، بات مزیت مشخصی داره؟' }
+      {
+        id: 'p1', dim: 'roi', redFlag: false,
+        text: 'پیام‌های تکراری بخش زیادی از روزت رو می‌گیرن؟',
+        hint: 'پیام‌های چند روز اخیر رو دسته‌بندی کن و ببین چند درصدشون جواب ثابت دارن.',
+        source: 'QJE 2025'
+      },
+      {
+        id: 'p2', dim: 'ttf', redFlag: false,
+        text: 'از مخاطبات یا رفتارشون دیدی که برای این کار گفت‌وگو رو به دیدن صفحهٔ تعرفه‌ها و نمونه‌کارها ترجیح می‌دن؟',
+        hint: 'اگه مخاطب با یه لینک یا صفحهٔ ساده سریع‌تر به جواب می‌رسه، شاید گفت‌وگو فقط وقت اضافه باشه.',
+        source: 'HCI: Conversational vs Graphical UI'
+      },
+      {
+        id: 'p3', dim: 'roi', redFlag: false,
+        text: 'هر ماه بودجه و وقت مشخصی برای هزینهٔ سرویس و رسیدگی به بات کنار گذاشتی؟',
+        hint: 'هزینهٔ ماهانهٔ سرویس و زمان بررسی و اصلاح جواب‌ها رو به‌صورت یه عدد مشخص برآورد کن.',
+        source: 'Google PAIR'
+      },
+      {
+        id: 'p4', dim: 'risk', redFlag: false,
+        text: 'اگه بات قیمت یا شرایط اشتباه بگه، می‌تونی قبل از تعهد با مشتری اصلاحش کنی؟',
+        hint: 'برای قیمت و شرایط همکاری، یه مرحلهٔ تأیید انسانی یا منبع رسمی تعرفه‌ها در نظر بگیر.',
+        source: 'Dietvorst et al.'
+      },
+      {
+        id: 'p5', dim: 'data', redFlag: false,
+        text: 'تعرفه‌ها و شرایط همکاریت به‌اندازه‌ای ثابتن که بتونی اطلاعات بات رو به‌روز نگه داری؟',
+        hint: 'نرخ تغییر تعرفه‌ها رو در نظر بگیر؛ اگه هر هفته تغییر می‌کنن، به منبع رسمی وصلش کن.',
+        source: 'NIST AI RMF'
+      },
+      {
+        id: 'p6', dim: 'ops', redFlag: true,
+        text: 'مخاطبی که گیر کرد، راه مستقیم و سریعی برای تماس با خودت داره؟',
+        hint: 'یه راه تماس انسانی روشن بذار و جواب‌های ناموفق رو خودت یا مسئول مشخصی بررسی کن.',
+        source: 'GOV.UK Chat'
+      },
+      {
+        id: 'p7', dim: 'ttf', redFlag: false,
+        text: 'دقیقاً مشخصه بات کدوم کار روزمره‌ات رو کم می‌کنه؟',
+        hint: 'وظیفهٔ بات رو در یک جمله بنویس؛ اگه نمی‌تونی، احتمالاً هنوز محدوده رو روشن نکردی.',
+        source: 'Task–Technology Fit'
+      },
+      {
+        id: 'p8', dim: 'tech', redFlag: false,
+        text: 'در مقایسه با یه فرم کوتاه یا دکمهٔ تماس، بات مزیت مشخصی داره؟',
+        hint: 'مزیت باید در زمان، دقت یا راحتی کاربر دیده شود؛ نه فقط «چون جذابه».',
+        source: 'NN/g'
+      }
     ];
 
     const BRANCH_CUSTOMER = [
-      { id: 'b1', dim: 'ttf', redFlag: false, text: 'مشتری‌هات برای این کار از گفت‌وگوی متنی با بات استقبال می‌کنن؟' },
-      { id: 'b2', dim: 'roi', redFlag: false, text: 'می‌تونی بسنجی چند نفر مشکلشون حل شده و چند نفر دوباره تماس گرفتن؟' },
-      { id: 'b3', dim: 'roi', redFlag: false, text: 'اگه بات فقط یک‌سوم سؤال‌های ساده رو جواب بده، باز هم هزینه‌اش می‌ارزه؟' },
-      { id: 'b4', dim: 'risk', redFlag: false, text: 'آزمایش کردی که کاربر نتونه با تغییر مسیر گفت‌وگو بات رو به افشای اطلاعات یا بدگویی وادار کنه؟' },
-      { id: 'b5', dim: 'risk', redFlag: false, text: 'معلومه اگه بات قول اشتباه بده، چه کسی مسئول پیگیری و جبرانه؟' },
-      { id: 'b6', dim: 'tech', redFlag: false, text: 'بات می‌تونه اطلاعات لازم مثل موجودی و وضعیت سفارش رو به‌روز و امن بخونه؟' },
-      { id: 'b7', dim: 'ops', redFlag: true, text: 'مشتری می‌تونه همراه با سابقهٔ گفت‌وگو به پشتیبان وصل بشه؟' },
-      { id: 'b8', dim: 'ops', redFlag: false, text: 'برای رسیدگی به درخواست‌هایی که بات از پسشون برنمیاد، نیروی کافی داری؟' }
+      {
+        id: 'b1', dim: 'ttf', redFlag: false,
+        text: 'از مشتری‌ها یا رفتارشون دیدی که برای این کار گفت‌وگوی متنی با بات رو ترجیح می‌دن؟',
+        hint: 'ترجیح مشتری رو با رفتار واقعی یا چند مصاحبهٔ کوتاه بسنج؛ نه با حدس و گمان.',
+        source: 'HCI: Conversational vs Graphical UI'
+      },
+      {
+        id: 'b2', dim: 'roi', redFlag: false,
+        text: 'می‌تونی بسنجی چند نفر مشکلشون حل شده و چند نفر دوباره تماس گرفتن؟',
+        hint: 'نرخ حل از اولین تماس و نرخ تماس مجدد رو ثبت کن؛ هر دو کنار هم معنای واقعی دارن.',
+        source: 'CFPB • QJE 2025'
+      },
+      {
+        id: 'b3', dim: 'roi', redFlag: false,
+        text: 'اگه بات فقط یک‌سوم سؤال‌های ساده رو جواب بده، باز هم هزینه‌اش می‌ارزه؟',
+        hint: 'سناریوی محافظه‌کارانه رو حساب کن: بات همهٔ سؤال‌ها رو حل نمی‌کنه و بخشی به پشتیبان می‌رسه.',
+        source: 'CFPB'
+      },
+      {
+        id: 'b4', dim: 'risk', redFlag: false,
+        text: 'تست کردی کاربر نتونه با تغییر مسیر گفت‌وگو یا دستور، بات رو به افشای اطلاعات یا بدگویی وادار کنه؟',
+        hint: 'یه تست ساده برای دستورهای مخرب و تغییر نقش بنویس و ببین بات از محدودهٔ مجاز خارج می‌شه یا نه.',
+        source: 'OWASP LLM01/LLM06'
+      },
+      {
+        id: 'b5', dim: 'risk', redFlag: false,
+        text: 'معلومه اگه بات قول یا عدد اشتباه بده، چه کسی مسئول پیگیری و جبرانه؟',
+        hint: 'مسئول رسیدگی به اشتباه و مسیر جبران رو مشخص کن؛ این بخش رو به حال خود رها نکن.',
+        source: 'Dietvorst et al.'
+      },
+      {
+        id: 'b6', dim: 'tech', redFlag: false,
+        text: 'بات می‌تونه اطلاعات لازم مثل موجودی و وضعیت سفارش رو به‌روز و امن از سیستم اصلی بخونه؟',
+        hint: 'دسترسی به داده باید محدود و قابل قطع باشد؛ به‌روز بودن منبع هم مهم‌تر از سرعت اتصاله.',
+        source: 'NIST AI RMF'
+      },
+      {
+        id: 'b7', dim: 'ops', redFlag: true,
+        text: 'مشتری می‌تونه همراه با سابقهٔ گفت‌وگو به پشتیبان انسانی وصل بشه؟',
+        hint: 'تحویل گفت‌وگو همراه با خلاصه و سابقهٔ آن، از تحویل کور و از صفر شروع کردن بهتر عمل می‌کنه.',
+        source: 'GOV.UK Chat • CFPB'
+      },
+      {
+        id: 'b8', dim: 'ops', redFlag: false,
+        text: 'برای درخواست‌هایی که بات از پسشون برنمیاد، پشتیبان کافی و مسیر مشخص داری؟',
+        hint: 'ظرفیت پشتیبانی بعد از اضافه شدن بات رو بررسی کن؛ بات نباید فقط صف پشتیبانی رو طولانی‌تر کنه.',
+        source: 'GOV.UK Chat'
+      }
     ];
 
     const BRANCH_INTERNAL = [
-      { id: 'i1', dim: 'roi', redFlag: false, text: 'کارمندها زمان قابل‌توجهی رو صرف گشتن بین اسناد داخلی می‌کنن؟' },
-      { id: 'i2', dim: 'ttf', redFlag: false, text: 'حتی با یه جست‌وجوی خوب توی اسناد، تیم هنوز برای پیدا کردن جواب به کمک نیاز داره؟' },
-      { id: 'i3', dim: 'ops', redFlag: false, text: 'تیم برای انجام کارهایی که الان به ابزارهای عمومی می‌سپره، به یه جایگزین امن داخلی نیاز داره؟' },
-      { id: 'i4', dim: 'data', redFlag: true, text: 'مطمئنی هر کارمند از طریق بات فقط اطلاعاتی رو می‌بینه که اجازهٔ دیدنش رو داره؟' },
-      { id: 'i5', dim: 'roi', redFlag: false, text: 'زمان بررسی و اصلاح جواب‌های بات رو هم توی محاسبهٔ صرفه‌جویی حساب کردی؟' },
-      { id: 'i6', dim: 'tech', redFlag: false, text: 'بات توی همون ابزاری در دسترسه که تیم هر روز باهاش کار می‌کنه؟' },
-      { id: 'i7', dim: 'ops', redFlag: false, text: 'کسی مسئول آموزش تیم و جمع‌آوری بازخوردهاست؟' },
-      { id: 'i8', dim: 'risk', redFlag: true, text: 'تیم می‌دونه چه اطلاعاتی رو نباید وارد مدل کنه و برای محافظت از داده‌های محرمانه دستورالعمل داره؟' }
+      {
+        id: 'i1', dim: 'roi', redFlag: false,
+        text: 'کارمندها زمان قابل‌توجهی رو صرف گشتن بین اسناد داخلی می‌کنن؟',
+        hint: 'چند کارمند کلیدی رو ببین که روزانه چند دقیقه صرف پیدا کردن جواب در اسناد می‌کنن.',
+        source: 'QJE 2025'
+      },
+      {
+        id: 'i2', dim: 'ttf', redFlag: false,
+        text: 'حتی با یه جست‌وجوی خوب توی اسناد، تیم هنوز برای پیدا کردن جواب به کمک نیاز داره؟',
+        hint: 'اگه جست‌وجوی معمولی سریع جواب می‌ده، قبل از ساخت بات ابزار جست‌وجو رو بهتر کن.',
+        source: 'Task–Technology Fit'
+      },
+      {
+        id: 'i3', dim: 'ops', redFlag: false,
+        text: 'تیم برای کارهایی که الان به ابزارهای عمومی می‌سپره، به یه جایگزین امن داخلی نیاز داره؟',
+        hint: 'اگر اطلاعات محرمانه به ابزارهای عمومی می‌ره، جایگزین امن و سیاست استفاده رو بررسی کن.',
+        source: 'OWASP • Google PAIR'
+      },
+      {
+        id: 'i4', dim: 'data', redFlag: true,
+        text: 'مطمئنی هر کارمند از طریق بات فقط اطلاعاتی رو می‌بینه که اجازهٔ دیدنش رو داره؟',
+        hint: 'دسترسی‌ها باید بر اساس نقش تعریف بشن؛ بات نباید به‌صورت پیش‌فرض به همهٔ اسناد دسترسی داشته باشه.',
+        source: 'NIST AI RMF (Govern)'
+      },
+      {
+        id: 'i5', dim: 'roi', redFlag: false,
+        text: 'زمان بررسی و اصلاح جواب‌های بات رو هم توی محاسبهٔ صرفه‌جویی حساب کردی؟',
+        hint: 'زمان بررسی جواب‌ها و اصلاح دانش بات رو هم از صرفه‌جویی کم کن تا برآورد واقعی‌تر بشه.',
+        source: 'QJE 2025 • Google PAIR'
+      },
+      {
+        id: 'i6', dim: 'tech', redFlag: false,
+        text: 'بات توی همون ابزاری در دسترسه که تیم هر روز باهاش کار می‌کنه؟',
+        hint: 'ابزاری جدا از جریان کار تیم، احتمالاً استفاده نمی‌شه؛ اتصال به ابزار روزمره رو بررسی کن.',
+        source: 'NIST AI RMF'
+      },
+      {
+        id: 'i7', dim: 'ops', redFlag: false,
+        text: 'کسی مسئول آموزش تیم و جمع‌آوری بازخوردهاست؟',
+        hint: 'آموزش کوتاه و یک مسیر ساده برای ثبت بازخورد و خطاها، نگهداری بات رو ممکن می‌کنه.',
+        source: 'NIST AI RMF (Manage)'
+      },
+      {
+        id: 'i8', dim: 'risk', redFlag: true,
+        text: 'تیم دستورالعمل روشنی برای وارد نکردن اطلاعات محرمانه به بات داره؟',
+        hint: 'قبل از استفاده، مشخص کن چه داده‌هایی نباید وارد مدل بشن و چه کسی باید این قاعده رو پیگیری کنه.',
+        source: 'OWASP LLM02 • NIST AI RMF'
+      }
     ];
 
     // =========================================================
@@ -304,14 +514,20 @@
                 ${q.redFlag ? '<span class="text-[10px] font-black bg-rose-100 text-coral border border-coral px-2 py-0.5 rounded-full">🚩 خط قرمز</span>' : ''}
               </div>
               <p class="text-xs sm:text-sm font-bold text-ink leading-relaxed">${q.text}</p>
+              <details class="text-[11px] text-slate-600 leading-relaxed">
+                <summary class="cursor-pointer font-bold text-indigoBrand">چی رو در نظر بگیرم؟</summary>
+                <p class="mt-1">${q.hint}</p>
+                <p class="mt-1 text-slate-500">مبنا: ${q.source}</p>
+              </details>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0 justify-center sm:justify-end w-full sm:w-auto">
               ${[
                 { v: 0, label: 'خیر' },
                 { v: 1, label: 'تا حدی' },
-                { v: 2, label: 'بله' }
+                { v: 2, label: 'بله' },
+                { v: -1, label: 'نمی‌دونم' }
               ].map(opt => `
-                <button type="button" data-qid="${q.id}" data-val="${opt.v}" class="quick-opt-btn px-3.5 py-2 rounded-xl border-2 border-ink text-xs font-black transition-all ${val === opt.v ? 'pill-score-active' : 'bg-white hover:bg-indigo-50'}">
+                <button type="button" data-qid="${q.id}" data-val="${opt.v}" class="quick-opt-btn px-3 py-2 rounded-xl border-2 border-ink text-xs font-black transition-all ${val === opt.v ? 'pill-score-active' : 'bg-white hover:bg-indigo-50'}">
                   ${opt.label}
                 </button>
               `).join('')}
@@ -331,9 +547,13 @@
         showToast('لطفاً به هر ۶ سؤال پاسخ بده تا نتیجه دقیق محاسبه شود.', '⚠️');
         return;
       }
-      const total = Object.values(state.quickAnswers).reduce((a, b) => a + b, 0);
-      const redFlags = QUICK_QUESTIONS.filter(q => q.redFlag && state.quickAnswers[q.id] === 0);
-      const uncertain = QUICK_QUESTIONS.some(q => q.redFlag && state.quickAnswers[q.id] === 1);
+      const rawOf = v => v === -1 ? 0 : Number(v || 0);
+      const total = Object.values(state.quickAnswers).reduce((a, b) => a + rawOf(b), 0);
+      const zeroFlags = QUICK_QUESTIONS.filter(q => q.redFlag && state.quickAnswers[q.id] === 0);
+      const unknownFlags = QUICK_QUESTIONS.filter(q => q.redFlag && state.quickAnswers[q.id] === -1);
+      const unknownAll = QUICK_QUESTIONS.filter(q => state.quickAnswers[q.id] === -1);
+      const redFlags = QUICK_QUESTIONS.filter(q => q.redFlag && state.quickAnswers[q.id] <= 0);
+      const uncertain = QUICK_QUESTIONS.some(q => q.redFlag && state.quickAnswers[q.id] === 1) || unknownAll.length > 0;
       const box = document.getElementById('quick-result-box');
       const emoji = document.getElementById('quick-result-emoji');
       const title = document.getElementById('quick-result-title');
@@ -342,7 +562,7 @@
       const rfBox = document.getElementById('quick-redflag-box');
 
       box.classList.remove('hidden', 'bg-rose-50', 'bg-amber-50', 'bg-emerald-50');
-      scoreEl.textContent = `امتیاز تست سریع: ${toFaDigits(total)} از ۱۲`;
+      scoreEl.textContent = `امتیاز تست سریع: ${toFaDigits(total)} از ۱۲` + (unknownAll.length ? ` • ${toFaDigits(unknownAll.length)} پاسخ نامشخص` : '');
 
       if (total <= 4 || redFlags.length > 0) {
         box.classList.add('bg-rose-50');
@@ -353,7 +573,7 @@
         box.classList.add('bg-amber-50');
         emoji.textContent = '⚠️';
         title.textContent = 'هنوز چندتا سؤال جدی هست!';
-        desc.textContent = 'هر جا به سؤال خط قرمز گفتی «تا حدی»، قبل از شروع یه آزمایش کوچیک طراحی کن تا مطمئن بشی.';
+        desc.textContent = 'هر جا به سؤال خط قرمز گفتی «تا حدی» یا «نمی‌دونم»، قبل از شروع یه آزمایش کوچیک طراحی کن تا مطمئن بشی.';
       } else {
         box.classList.add('bg-emerald-50');
         emoji.textContent = '✅';
@@ -363,7 +583,13 @@
 
       if (redFlags.length > 0) {
         rfBox.classList.remove('hidden');
-        rfBox.textContent = '🚩 هشدار خط قرمز: در «' + redFlags.map(r => r.dim).join('» و «') + '» امتیاز صفر گرفتی؛ بدون حل این مورد، راه‌اندازی چت‌بات ریسک بالایی دارد.';
+        const parts = [];
+        if (zeroFlags.length) parts.push('در «' + zeroFlags.map(r => r.dim).join('» و «') + '» امتیاز صفر گرفتی');
+        if (unknownFlags.length) parts.push('در «' + unknownFlags.map(r => r.dim).join('» و «') + '» جواب «نمی‌دونم» دادی و محافظه‌کارانه صفر حساب شد');
+        rfBox.textContent = '🚩 هشدار خط قرمز: ' + parts.join('؛ ') + '؛ بدون حل این مورد، راه‌اندازی چت‌بات ریسک بالایی دارد.';
+      } else if (unknownAll.length > 0) {
+        rfBox.classList.remove('hidden');
+        rfBox.textContent = '⚠️ پاسخ نامشخص: برای «' + unknownAll.map(r => r.dim).join('»، «') + '» جواب «نمی‌دونم» دادی. این موارد محافظه‌کارانه صفر حساب شدن؛ قبل از تصمیم با نمونه‌های واقعی تیمت بررسی‌شون کن.';
       } else {
         rfBox.classList.add('hidden');
       }
@@ -446,9 +672,14 @@
                 <span class="text-[11px] font-extrabold bg-white border border-ink px-2.5 py-0.5 rounded-lg">${dimLabel}</span>
                 ${q.redFlag ? '<span class="text-[10px] font-black bg-rose-100 text-coral border border-coral px-2 py-0.5 rounded-full">🚩 خط قرمز (وتو)</span>' : ''}
               </div>
-              <span class="text-[11px] font-bold text-slate-500">${val !== undefined ? 'امتیاز: ' + toFaDigits(val) : 'پاسخ داده نشده'}</span>
+              <span class="text-[11px] font-bold text-slate-500">${val !== undefined ? (val === -1 ? 'پاسخ: نمی‌دونم' : 'امتیاز: ' + toFaDigits(val)) : 'پاسخ داده نشده'}</span>
             </div>
             <p class="text-xs sm:text-sm font-bold text-ink leading-relaxed">${q.text}</p>
+            <details class="text-[11px] text-slate-600 leading-relaxed">
+              <summary class="cursor-pointer font-bold text-indigoBrand">چی رو در نظر بگیرم؟</summary>
+              <p class="mt-1">${q.hint}</p>
+              <p class="mt-1 text-slate-500">مبنا: ${q.source}</p>
+            </details>
             <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
               ${[
                 { v: 0, l: '۰ اصلاً' },
@@ -461,6 +692,10 @@
                   ${opt.l}
                 </button>
               `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-dqid="${q.id}" data-dval="-1" class="deep-opt-btn px-3.5 py-1.5 rounded-xl border-2 border-ink text-[11px] font-black transition-all ${val === -1 ? 'pill-score-active' : 'bg-white hover:bg-indigo-50'}">نمی‌دونم / باید بررسی کنم</button>
+              <span class="text-[10px] text-slate-500">اگر جواب «نمی‌دونم» بدهی، محافظه‌کارانه صفر حساب می‌شود.</span>
             </div>
           </div>
         `;
@@ -479,15 +714,27 @@
       }
 
       const weights = { ttf: 1.0, roi: 1.0, data: 1.0, risk: 1.0, tech: 1.0, ops: 1.0 };
-      if (state.intake.risk === 'high') weights.risk = 2.0;
-      if (state.intake.volume === 'low' || state.intake.ratio === 'low') weights.roi = 1.5;
-      if (state.intake.entity === 'organization' && state.intake.audience === 'internal') weights.data = 1.5;
+      const weightReasons = [];
+      if (state.intake.risk === 'high') {
+        weights.risk = 2.0;
+        weightReasons.push('حوزهٔ کاری پرریسک است؛ وزن محور ریسک ۲ برابر شد.');
+      }
+      if (state.intake.volume === 'low' || state.intake.ratio === 'low') {
+        weights.roi = 1.5;
+        weightReasons.push('حجم پرسش‌ها یا نسبت استفاده پایین است؛ وزن محور اقتصاد ۱٫۵ برابر شد.');
+      }
+      if (state.intake.entity === 'organization' && state.intake.audience === 'internal') {
+        weights.data = 1.5;
+        weightReasons.push('کاربرد درون‌سازمانی است؛ وزن آمادگی داده ۱٫۵ برابر شد.');
+      }
 
       const dimStats = {};
       Object.keys(DIMENSIONS).forEach(k => { dimStats[k] = { sum: 0, max: 0, pct: 0 }; });
+      const unknownQs = state.activeDeepQuestions.filter(q => Number(state.deepAnswers[q.id]) === -1);
 
       state.activeDeepQuestions.forEach(q => {
-        const score = Number(state.deepAnswers[q.id] || 0);
+        const raw = Number(state.deepAnswers[q.id]);
+        const score = raw === -1 ? 0 : Number(raw || 0);
         dimStats[q.dim].sum += score;
         dimStats[q.dim].max += 4;
       });
@@ -551,11 +798,22 @@
       banner.className = `rounded-2xl border-2 border-ink p-5 text-sm sm:text-base leading-relaxed font-medium ${tierConfig[tier].bg}`;
       banner.textContent = tierConfig[tier].desc;
 
+      const reasonBits = [`امتیاز وزنی کل ${toFaDigits(overallPct)}٪ است.`];
+      if (hasVeto) {
+        const unknownRed = triggeredRedFlags.filter(q => Number(state.deepAnswers[q.id]) === -1).length;
+        reasonBits.push(`خط قرمز فعال است (${toFaDigits(triggeredRedFlags.length)} مورد${unknownRed ? `، شامل ${toFaDigits(unknownRed)} پاسخ «نمی‌دونم»` : ''}) و تا رفع آن‌ها نتیجهٔ سبز/زرد ممکن نیست.`);
+      } else {
+        reasonBits.push('خط قرمز فعالی نداری.');
+      }
+      if (limited) reasonBits.push('دست‌کم یک محور زیر ۵۰٪ است یا حوزهٔ کاری پرریسک است؛ نتیجهٔ سبز محدود شد.');
+      if (unknownQs.length) reasonBits.push(`${toFaDigits(unknownQs.length)} پاسخ «نمی‌دونم» محافظه‌کارانه صفر حساب شد.`);
+      document.getElementById('report-verdict-reason').textContent = reasonBits.join(' ');
+
       const rfAlert = document.getElementById('report-redflag-alert');
       const rfList = document.getElementById('report-redflag-list');
       if (hasVeto) {
         rfAlert.classList.remove('hidden');
-        rfList.innerHTML = triggeredRedFlags.map(rf => `<li>${DIMENSIONS[rf.dim].label}: ${rf.text}</li>`).join('');
+        rfList.innerHTML = triggeredRedFlags.map(rf => `<li>${DIMENSIONS[rf.dim].label}: ${rf.text}${Number(state.deepAnswers[rf.id]) === -1 ? ' <span class="font-black">(پاسخ: نمی‌دونم)</span>' : ''}</li>`).join('');
       } else {
         rfAlert.classList.add('hidden');
       }
@@ -564,29 +822,50 @@
         const pct = dimStats[k].pct;
         const w = weights[k];
         const barColor = pct < 45 ? 'bg-coral' : (pct < 70 ? 'bg-amberBrand' : 'bg-mint');
+        const dimUnknown = unknownQs.filter(q => q.dim === k).length;
         return `
-          <div class="bg-cream border-2 border-ink rounded-xl p-3">
-            <div class="flex items-center justify-between text-xs font-black mb-1.5">
-              <span>${DIMENSIONS[k].label}</span>
+          <div class="bg-cream border-2 border-ink rounded-xl p-3 print-dim-card">
+            <div class="flex items-center justify-between gap-2 text-xs font-black mb-1.5">
+              <span class="flex flex-wrap items-center gap-1.5">${DIMENSIONS[k].label}${w !== 1 ? `<span class="text-[10px] font-bold bg-white border border-ink px-1.5 py-0.5 rounded-md">وزن ${toFaDigits(w)}×</span>` : ''}</span>
               <span>${toFaDigits(pct)}٪</span>
             </div>
             <div class="w-full h-2.5 bg-white border border-ink rounded-full overflow-hidden">
-              <div class="h-full ${barColor}" style="width: ${pct}%"></div>
+              <div class="h-full ${barColor} print-bar-fill" style="width: ${pct}%"></div>
             </div>
+            ${dimUnknown ? `<div class="mt-1 text-[10px] font-bold text-amber-700 print-unknown-note">${toFaDigits(dimUnknown)} پاسخ نامشخص (محافظه‌کارانه صفر)</div>` : ''}
           </div>
         `;
       }).join('');
 
       const recs = [];
-      if (dimStats.ttf.pct < 60) recs.push('یه بار همین کار رو با فیلتر، جست‌وجو یا یه فرم کوتاه امتحان کن و زمان انجامش رو بسنج.');
-      if (dimStats.data.pct < 60) recs.push('جواب‌ها رو یه جا جمع کن، تناقض‌ها رو برطرف کن و مسئول به‌روزرسانی رو مشخص کن.');
-      if (dimStats.risk.pct < 60 || state.intake.risk === 'high') recs.push('فعلاً بات فقط پیش‌نویس بده. یه نفر جواب رو با منبع اصلی تطبیق بده و بعد بفرسته.');
-      if (dimStats.roi.pct < 60 || state.intake.volume === 'low' || state.intake.ratio === 'low') recs.push('هزینهٔ ماهانهٔ بات رو با زمان صرفه‌جویی‌شده مقایسه کن. شاید چند جواب آماده کافی باشه.');
-      if (dimStats.ops.pct < 60) recs.push('مسیر رسیدن به پشتیبان رو آزمایش کن. ببین کاربر مجبور می‌شه مشکلش رو از اول توضیح بده یا نه.');
-      if (dimStats.tech.pct < 60) recs.push('قبل از اتصال بات به سیستم‌های اصلی، دسترسی‌ها و روش قطع اتصال در صورت خطا رو آزمایش کن.');
-      if (!recs.length) recs.push(hasVeto ? 'اول برای هر هشدار بالا یه راه‌حل مشخص پیدا کن و دوباره تست بزن.' : 'یک نمونهٔ محدود رو با روش فعلی مقایسه کن. هزینه، زمان حل مشکل و تعداد جواب‌های اشتباه رو ثبت کن.');
+      const addRec = (axis, text) => recs.push({ score: axis ? dimStats[axis].pct : -1, text });
+      if (unknownQs.length) {
+        const unknownDims = [...new Set(unknownQs.map(q => DIMENSIONS[q.dim].label))].join('، ');
+        addRec(null, `برای محورهایی که جواب «نمی‌دونم» دادی (${unknownDims})، با چند نمونهٔ واقعی تیمت بررسی کن؛ این‌ها فعلاً صفر حساب شده‌اند.`);
+      }
+      if (dimStats.ttf.pct < 60) addRec('ttf', 'یه بار همین کار رو با فیلتر، جست‌وجو یا یه فرم کوتاه امتحان کن و زمان انجامش رو بسنج.');
+      if (dimStats.data.pct < 60) addRec('data', 'جواب‌ها رو یه جا جمع کن، تناقض‌ها رو برطرف کن و مسئول به‌روزرسانی رو مشخص کن.');
+      if (dimStats.risk.pct < 60 || state.intake.risk === 'high') addRec('risk', 'فعلاً بات فقط پیش‌نویس بده. یه نفر جواب رو با منبع اصلی تطبیق بده و بعد بفرسته.');
+      if (dimStats.roi.pct < 60 || state.intake.volume === 'low' || state.intake.ratio === 'low') addRec('roi', 'هزینهٔ ماهانهٔ بات رو با زمان صرفه‌جویی‌شده مقایسه کن. شاید چند جواب آماده کافی باشه.');
+      if (dimStats.ops.pct < 60) addRec('ops', 'مسیر رسیدن به پشتیبان رو آزمایش کن. ببین کاربر مجبور می‌شه مشکلش رو از اول توضیح بده یا نه.');
+      if (dimStats.tech.pct < 60) addRec('tech', 'قبل از اتصال بات به سیستم‌های اصلی، دسترسی‌ها و روش قطع اتصال در صورت خطا رو آزمایش کن.');
+      recs.sort((a, b) => a.score - b.score);
+      if (!recs.length) addRec(null, hasVeto ? 'اول برای هر هشدار بالا یه راه‌حل مشخص پیدا کن و دوباره تست بزن.' : 'یک نمونهٔ محدود رو با روش فعلی مقایسه کن. هزینه، زمان حل مشکل و تعداد جواب‌های اشتباه رو ثبت کن.');
 
-      document.getElementById('report-recommendations').innerHTML = recs.map(r => `<li class="flex items-start gap-2"><span class="text-indigoBrand font-black">•</span><span>${r}</span></li>`).join('');
+      document.getElementById('report-recommendations').innerHTML = recs.map(r => `<li class="flex items-start gap-2"><span class="text-indigoBrand font-black">•</span><span>${r.text}</span></li>`).join('');
+
+      const scoringRows = Object.keys(DIMENSIONS).map(k =>
+        `<li><strong>${DIMENSIONS[k].label}:</strong> ${toFaDigits(dimStats[k].pct)}٪ × وزن ${toFaDigits(weights[k])}</li>`
+      ).join('');
+      const weightReasonText = weightReasons.length ? weightReasons.join(' ') : 'برای این پروفایل وزن همهٔ محورها ۱ است.';
+      const unknownDimLabels = [...new Set(unknownQs.map(q => DIMENSIONS[q.dim].label))].join('، ');
+      document.getElementById('report-scoring-body').innerHTML = `
+        <ul class="list-disc list-inside space-y-1">${scoringRows}</ul>
+        <p><strong>تنظیم وزن‌ها:</strong> ${weightReasonText} مجموع وزن‌ها ${toFaDigits(totalWeight)} است و امتیاز وزنی از میانگین موزون محورها به دست آمده.</p>
+        <p><strong>آستانه‌های نتیجه:</strong> سبز ۷۶٪ به بالا بدون خط قرمز و بدون محور زیر ۵۰٪ • زرد ۵۶٪ به بالا بدون خط قرمز • نارنجی ۳۶٪ به بالا • قرمز کمتر از ۳۶٪.</p>
+        <p><strong>خط قرمز:</strong> ${hasVeto ? toFaDigits(triggeredRedFlags.length) + ' مورد با امتیاز ۰، ۱ یا «نمی‌دونم» فعال است.' : 'فعال نیست.'}</p>
+        <p><strong>پاسخ‌های نامشخص:</strong> ${unknownQs.length ? toFaDigits(unknownQs.length) + ' مورد؛ محافظه‌کارانه صفر حساب شده‌اند: ' + unknownDimLabels : 'نداریم.'}</p>
+      `;
 
       state.lastSummaryText = [
         `گزارش ارزیابی «زخم نکن!»`,
@@ -594,12 +873,14 @@
         `امتیاز کل: ${toFaDigits(overallPct)}٪`,
         `نتیجه: ${tierConfig[tier].title}`,
         hasVeto ? `هشدار خط قرمز فعال: ${toFaDigits(triggeredRedFlags.length)} مورد` : 'خط قرمز فعال: ندارد',
+        `پاسخ‌های نامشخص: ${toFaDigits(unknownQs.length)} مورد`,
         `--- امتیاز محورها ---`,
-        ...Object.keys(DIMENSIONS).map(k => `- ${DIMENSIONS[k].label}: ${toFaDigits(dimStats[k].pct)}٪`)
+        ...Object.keys(DIMENSIONS).map(k => `- ${DIMENSIONS[k].label}: ${toFaDigits(dimStats[k].pct)}٪ (وزن ${toFaDigits(weights[k])})`)
       ].join('\n');
 
       setDeepStep(3);
       renderRadarChart(dimStats);
+      renderPrintRadarSvg(dimStats);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -643,6 +924,44 @@
       });
     }
 
+    function renderPrintRadarSvg(dimStats) {
+      const host = document.getElementById('radar-chart-print');
+      if (!host) return;
+      const keys = Object.keys(DIMENSIONS);
+      const vals = keys.map(k => dimStats[k].pct);
+      const cx = 230, cy = 200, R = 122, labelR = 154;
+      const fmt = n => n.toFixed(1);
+      const point = (i, r) => {
+        const a = -Math.PI / 2 + i * Math.PI / 3;
+        return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+      };
+      const poly = pct => keys.map((_, i) => point(i, R * pct / 100).map(fmt).join(',')).join(' ');
+      const data = vals.map((v, i) => point(i, R * v / 100).map(fmt).join(',')).join(' ');
+      const rings = [25, 50, 75, 100].map(pct =>
+        `<polygon points="${poly(pct)}" fill="none" stroke="${pct === 100 ? '#000000' : '#6B7280'}" stroke-width="${pct === 100 ? 2 : 1.2}"${pct === 100 ? '' : ' stroke-dasharray="4 4"'}/>`
+      ).join('');
+      const axes = keys.map((_, i) => {
+        const [x, y] = point(i, R);
+        return `<line x1="${cx}" y1="${cy}" x2="${fmt(x)}" y2="${fmt(y)}" stroke="#6B7280" stroke-width="1.2"/>`;
+      }).join('');
+      const labels = keys.map((k, i) => {
+        const [x, y] = point(i, labelR);
+        return `<text x="${fmt(x)}" y="${fmt(y)}" fill="#000000" font-family="Vazirmatn, Tahoma, sans-serif" font-size="12" font-weight="800" text-anchor="middle" direction="rtl"><tspan x="${fmt(x)}" dy="0">${DIMENSIONS[k].short}</tspan><tspan x="${fmt(x)}" dy="16" font-size="11" font-weight="700" direction="ltr">${toFaDigits(vals[i])}٪</tspan></text>`;
+      }).join('');
+      const dots = vals.map((v, i) => {
+        const [x, y] = point(i, R * v / 100);
+        return `<circle cx="${fmt(x)}" cy="${fmt(y)}" r="5" fill="#000000" stroke="#FFFFFF" stroke-width="2"/>`;
+      }).join('');
+      host.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" role="img" aria-label="نمودار آمادگی در شش محور، نسخهٔ چاپی با کنتراست بالا">
+        <rect x="0" y="0" width="460" height="400" fill="#FFFFFF"/>
+        ${rings}
+        ${axes}
+        <polygon points="${data}" fill="#111827" fill-opacity="0.22" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+        ${dots}
+        ${labels}
+      </svg>`;
+    }
+
     function copySummaryToClipboard() {
       const text = state.lastSummaryText || 'گزارش آماده نیست.';
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -680,6 +999,88 @@
 
       window.addEventListener('scroll', updateScrollProgress, { passive: true });
       updateScrollProgress();
+
+      // =========================================================
+      // CONSULTATION: FLOATING BOT + TAP-TO-REVEAL EMAIL
+      // =========================================================
+      const floatingBot = document.getElementById('floating-consult-bot');
+      if (floatingBot) {
+        floatingBot.addEventListener('click', event => {
+          const target = document.getElementById('consultation');
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+          history.replaceState(null, '', '#consultation');
+          target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+        });
+      }
+
+      const revealBtn = document.getElementById('consult-reveal-btn');
+      if (revealBtn) {
+        const EMAIL_PARTS = [
+          [97, 108, 105, 109, 111, 101, 105, 110, 105, 97, 110, 46, 100, 101, 118, 64],
+          [103, 109, 97, 105, 108, 46],
+          [99, 111, 109]
+        ];
+        const decodeEmail = () => String.fromCharCode(...EMAIL_PARTS.flat());
+        let taps = 0;
+        let revealedEmail = '';
+        const tapStatus = document.getElementById('consult-tap-status');
+        const revealBox = document.getElementById('consult-email-reveal');
+        const emailText = document.getElementById('consult-email-text');
+        const hintText = document.getElementById('consult-hint');
+        const mailtoLink = document.getElementById('consult-mailto-link');
+        const copyBtn = document.getElementById('consult-copy-btn');
+        const tapMessages = [
+          'آخ! یه بار دیگه... (۱ از ۳)',
+          'داری نزدیک می‌شی! (۲ از ۳)',
+          'باز شد! ایمیل رو ببین.'
+        ];
+        revealBtn.addEventListener('click', () => {
+          if (taps >= 3) return;
+          taps += 1;
+          tapStatus.textContent = tapMessages[taps - 1];
+          if (taps < 3) return;
+          revealedEmail = decodeEmail();
+          emailText.textContent = revealedEmail;
+          mailtoLink.href = 'mailto:' + revealedEmail + '?subject=' + encodeURIComponent('مشاوره ساخت چت‌بات');
+          revealBox.classList.remove('hidden');
+          revealBtn.disabled = true;
+          revealBtn.classList.remove('consult-bot-btn');
+          revealBtn.style.opacity = '0.55';
+          revealBtn.style.cursor = 'default';
+          hintText.textContent = 'ایمیل باز شد؛ می‌تونی کپی کنی یا مستقیم ایمیل بزنی.';
+        });
+        copyBtn.addEventListener('click', async () => {
+          if (!revealedEmail) return;
+          const fallback = () => {
+            const ta = document.createElement('textarea');
+            ta.value = revealedEmail;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast('ایمیل مشاوره کپی شد!', '📋');
+            } catch {
+              showToast('امکان کپی نبود؛ ایمیل رو دستی انتخاب کن.', '⚠️');
+            }
+            document.body.removeChild(ta);
+          };
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(revealedEmail);
+              showToast('ایمیل مشاوره کپی شد!', '📋');
+            } else {
+              fallback();
+            }
+          } catch {
+            fallback();
+          }
+        });
+      }
 
       // =========================================================
       // HERO INTERACTIVE HiDPI CANVAS: 3D-ORBIT SWARMED LEGO SCENE

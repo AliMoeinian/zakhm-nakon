@@ -25,8 +25,36 @@
     }
   }
 
-  get('open-story').onclick = () => dialog.showModal();
-  get('close-story').onclick = () => dialog.close();
+  function closeDialog() {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      dialog.close();
+      return;
+    }
+    dialog.classList.add('is-closing');
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      dialog.removeEventListener('animationend', onEnd);
+      dialog.classList.remove('is-closing');
+      if (dialog.open) dialog.close();
+    };
+    const onEnd = event => {
+      if (event.target === dialog) done();
+    };
+    dialog.addEventListener('animationend', onEnd);
+    setTimeout(done, 320);
+  }
+  get('open-story').onclick = () => {
+    dialog.classList.remove('is-closing');
+    dialog.showModal();
+  };
+  get('close-story').onclick = closeDialog;
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeDialog();
+  });
   dialog.addEventListener('close', () => {
     if (submitted) {
       submitted = false;

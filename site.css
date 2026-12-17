@@ -15,10 +15,26 @@ h1,h2,h3 {text-wrap: balance}
 @keyframes wave {10%,24% {transform:rotate(-42deg)} 0%,17%,31%,100% {transform:rotate(0)}}
 @keyframes blink {0%,44%,50%,100% {transform:scaleY(1)} 47% {transform:scaleY(.08)}}
 #story {
-  margin:auto; width:min(34rem,94vw); max-height:90dvh; overscroll-behavior:contain;
+  margin:auto; width:min(42rem,94vw); max-height:90dvh; overflow-y:auto; overscroll-behavior:contain;
   background:#fffdf7;border:2px solid #14141f;border-radius:24px; box-shadow:5px 5px #14141f;
 }
+@keyframes story-in {
+  from { opacity:0; transform:translateY(18px) scale(.96); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes story-out {
+  to { opacity:0; transform:translateY(12px) scale(.97); }
+}
+@keyframes story-backdrop-in { from { opacity:0; } to { opacity:1; } }
+@keyframes story-backdrop-out { to { opacity:0; } }
+#story[open] { animation:story-in .34s cubic-bezier(.22,1,.36,1) both; }
+#story[open]::backdrop { animation:story-backdrop-in .28s ease both; }
+#story.is-closing { animation:story-out .22s ease-in forwards; }
+#story.is-closing::backdrop { animation:story-backdrop-out .22s ease-in forwards; }
 #story::backdrop {background:#14141fa8}
+@media (min-width:640px) {
+  #story-title { font-size:1.65rem; line-height:1.4; }
+}
 body:has(#story[open]) {overflow:hidden}
 #story input[type=text],#story textarea,#story fieldset label {
   background:white; border:2px solid #14141f;border-radius:12px;padding:10px;

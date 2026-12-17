@@ -144,6 +144,18 @@
 </button>
 </div>
 </div>
+<div class="rounded-2xl border-2 border-ink bg-cream p-4 text-[11px] leading-relaxed text-slate-600 space-y-2 no-print">
+<div class="font-black text-xs text-ink">مبنای این ارزیابی: NIST AI RMF، پژوهش‌های اعتماد و پذیرش الگوریتم، OWASP و تجربه‌های GOV.UK/QJE؛ نتیجه راهنمای تصمیم‌گیری است، نه اعتبارسنجی علمی قطعی.</div>
+<div class="flex flex-wrap items-center gap-1.5">
+<a class="source-tag" href="https://doi.org/10.2307/249689" rel="noopener noreferrer" target="_blank">Task–Technology Fit ↗</a>
+<a class="source-tag" href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" rel="noopener noreferrer" target="_blank">NIST GenAI Profile ↗</a>
+<a class="source-tag" href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1935527/full" rel="noopener noreferrer" target="_blank">Trust Calibration 2026 ↗</a>
+<a class="source-tag" href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener noreferrer" target="_blank">OWASP LLM06 ↗</a>
+<a class="source-tag" href="https://marketing.wharton.upenn.edu/wp-content/uploads/2016/10/Dietvorst-Simmons-Massey-2014.pdf" rel="noopener noreferrer" target="_blank">Algorithm Aversion ↗</a>
+<a class="source-tag" href="https://academic.oup.com/qje/article/140/2/889/7990658" rel="noopener noreferrer" target="_blank">QJE 2025 ↗</a>
+<a class="source-tag" href="https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/chatbots-in-consumer-finance/" rel="noopener noreferrer" target="_blank">CFPB ↗</a>
+</div>
+</div>
 <div class="flex justify-end">
 <button class="bg-indigoBrand text-white font-black text-sm sm:text-base px-7 py-3.5 rounded-2xl brutal-btn inline-flex items-center gap-2" id="start-deep-btn" type="button">
 <span>ساخت پرسشنامهٔ ۲۰ سؤالی من</span>
@@ -199,33 +211,42 @@
 </div>
 </div>
 <div class="rounded-2xl border-2 border-ink p-5 text-sm sm:text-base leading-relaxed font-medium" id="report-verdict-banner"></div>
+<p class="text-xs font-bold text-slate-700 leading-relaxed" id="report-verdict-reason"></p>
 <div class="hidden rounded-2xl border-2 border-coral bg-rose-50 p-5 space-y-2" id="report-redflag-alert">
 <div class="font-black text-rose-900 flex items-center gap-2">
 <span>🛑</span>
 <span>قبل از شروع، این موارد رو بررسی کن</span>
 </div>
 <p class="text-xs sm:text-sm text-rose-800 leading-relaxed">
-            حتی اگر امتیاز کل بالا باشد، امتیاز ضعیف (۰ یا ۱) در پیش‌نیازهای حیاتی زیر مانع از تایید نهایی پروژه می‌شود:
+            حتی اگر امتیاز کل بالا باشد، امتیاز ضعیف (۰، ۱ یا «نمی‌دونم») در پیش‌نیازهای حیاتی زیر مانع از تایید نهایی پروژه می‌شود:
           </p>
 <ul class="list-disc list-inside text-xs sm:text-sm font-bold text-rose-900 space-y-1" id="report-redflag-list"></ul>
 </div>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-<div class="lg:col-span-6 bg-cream border-2 border-ink rounded-2xl p-4">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" id="report-chart-grid">
+<div class="lg:col-span-6 bg-cream border-2 border-ink rounded-2xl p-4 print-keep">
 <div class="text-xs font-black text-center mb-2">نمودار آمادگی در ۶ محور</div>
-<div class="relative h-72 w-full">
+<div class="radar-wrap relative h-72 w-full">
 <canvas id="radar-chart"></canvas>
+<div aria-hidden="true" id="radar-chart-print"></div>
 </div>
 </div>
 <div class="lg:col-span-6 space-y-3" id="report-dimensions-list"></div>
 </div>
-<div class="bg-slate-50 border-2 border-ink rounded-2xl p-5 space-y-3">
+<div class="bg-cream border-2 border-ink rounded-2xl p-4 sm:p-5 text-xs text-slate-700 leading-relaxed space-y-2" id="report-scoring-details">
+<div class="font-black text-sm text-ink flex items-center gap-2">
+<span>🧮</span>
+<span>چطور امتیاز حساب شد؟</span>
+</div>
+<div class="space-y-2" id="report-scoring-body"></div>
+</div>
+<div class="bg-slate-50 border-2 border-ink rounded-2xl p-5 space-y-3 print-keep">
 <h3 class="font-black text-base flex items-center gap-2">
 <span>🧭</span>
 <span>پیشنهاد عملی و جایگزین‌های کم‌هزینه‌تر برای وضعیت شما:</span>
 </h3>
 <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed" id="report-recommendations"></ul>
 </div>
-<div class="bg-amber-50 border-2 border-ink rounded-2xl p-4 text-xs sm:text-sm text-slate-800 leading-relaxed">
+<div class="bg-amber-50 border-2 border-ink rounded-2xl p-4 text-xs sm:text-sm text-slate-800 leading-relaxed print-keep">
             💡 امتیاز کل میانگین وزنی شش محوره و احتمال موفقیت پروژه رو نشون نمی‌ده. قبل از هزینه کردن، نتیجه رو با یه آزمایش کوچیک بررسی کن.
         </div>
 <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">

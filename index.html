@@ -474,6 +474,68 @@
 </div>
 </div>
 </section>
+<!-- CONSULTATION SECTION: مشاوره بگیر حتما -->
+<section class="py-16 sm:py-24 border-t-2 border-ink bg-gradient-to-br from-amber-50 via-cream to-indigo-50 relative overflow-hidden" id="consultation">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 pb-14 sm:pb-10">
+<div class="brutal-card rounded-3xl bg-white p-5 sm:p-10 relative overflow-hidden">
+<div aria-hidden="true" class="absolute -top-20 -left-16 w-52 h-52 rounded-full bg-indigo-100 border-2 border-ink pointer-events-none"></div>
+<div aria-hidden="true" class="absolute -bottom-24 -right-16 w-64 h-64 rounded-full bg-amber-100 border-2 border-ink pointer-events-none"></div>
+<div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 space-y-4">
+<span class="inline-block bg-coral text-white border-2 border-ink px-3 py-1 rounded-full text-xs font-black">قبل از هزینه کردن، یه گفت‌وگوی کوتاه</span>
+<h2 class="section-title font-black">مشاوره بگیر حتما</h2>
+<p class="text-sm sm:text-base text-slate-700 leading-loose">
+                  ایده و هزینهٔ ساخت چت‌بات رو با هم مرور می‌کنیم: کجای کار واقعاً به بات نیاز داره، چه راه ساده‌تری هست، و اگه قرار شد بسازیم، از کجا شروع کنیم که کم‌ریسک باشه.
+                </p>
+<ul class="space-y-2 text-xs sm:text-sm font-bold text-slate-700">
+<li class="flex items-start gap-2"><span class="text-coral font-black">•</span><span>بررسی نیاز واقعی قبل از خرید مدل یا نوشتن کد</span></li>
+<li class="flex items-start gap-2"><span class="text-coral font-black">•</span><span>انتخاب یه آزمایش کوچک با معیار موفقیت مشخص</span></li>
+<li class="flex items-start gap-2"><span class="text-coral font-black">•</span><span>مسیر کم‌ریسک برای داده، دسترسی و کنترل انسانی</span></li>
+</ul>
+<div class="flex flex-wrap items-center gap-3 pt-1">
+<a class="brutal-btn bg-amberBrand text-ink font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl" href="#assessment-hub">اول تست‌ها رو بزن</a>
+<span class="text-xs font-bold text-slate-500">بعد از تست، برای تفسیر نتیجه پیام بده.</span>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="rounded-3xl border-2 border-ink bg-cream p-5 sm:p-6 shadow-brutal space-y-4 text-center relative" id="consult-email-card">
+<div class="flex justify-center">
+<button aria-describedby="consult-hint consult-tap-status" aria-label="ربات را سه بار قلقلک بده تا ایمیل نمایش داده شود" class="consult-bot-btn inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-white border-2 border-ink shadow-brutalSm focus:outline-none focus:ring-2 focus:ring-indigoBrand" id="consult-reveal-btn" type="button">
+<svg aria-hidden="true" height="54" stroke="#14141F" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 64 60" width="58">
+<ellipse cx="31" cy="54" fill="#14141F" opacity=".16" rx="16" ry="2" stroke="none"></ellipse>
+<g class="bot"><path d="M30 18V9"></path><circle cx="30" cy="7" fill="#FF4D4D" r="4"></circle>
+<path d="M22 40v8h-5m20-8v8h5M12 30l-7 7" fill="none"></path>
+<g class="wave"><path d="M46 31l10-8"></path><circle cx="56" cy="22" fill="#F59E0B" r="5"></circle></g>
+<rect fill="#8379ff" height="28" rx="9" width="39" x="10" y="15"></rect>
+<rect fill="#fff" height="17" rx="6" width="29" x="15" y="20"></rect>
+<path class="eyes" d="M22 26v3m14-3v3"></path><path d="M27 31q2 3 5 0" fill="none"></path>
+<g transform="rotate(-32 44 15)"><rect fill="#ffe6ac" height="8" rx="4" stroke-width="1.7" width="20" x="34" y="11"></rect><path d="M44 14v2m-1-1h2" stroke="#D91E36"></path></g>
+</g>
+</svg>
+</button>
+</div>
+<div class="space-y-1">
+<h3 class="text-base sm:text-lg font-black">ایمیل مستقیم من اینجاست</h3>
+<p class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed" id="consult-hint">برای دیدنش، ربات رو ۳ بار قلقلک بده؛ چون نمی‌خوام هر رباتی زودتر از تو پیداش کنه!</p>
+</div>
+<p aria-live="polite" class="text-xs font-black text-indigoBrand" id="consult-tap-status" role="status" style="min-height:1.25rem">۰ از ۳ ضربه</p>
+<div class="hidden space-y-3" id="consult-email-reveal">
+<div class="rounded-2xl border-2 border-ink bg-white p-4">
+<div class="text-[11px] font-bold text-slate-500 mb-1">ایمیل مشاوره</div>
+<div class="text-base sm:text-lg font-black tracking-tight break-all select-all" dir="ltr" id="consult-email-text"></div>
+</div>
+<div class="flex flex-wrap justify-center gap-2.5">
+<button class="brutal-btn bg-amberBrand text-ink font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl" id="consult-copy-btn" type="button">📋 کپی ایمیل</button>
+<a class="brutal-btn bg-indigoBrand text-white font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl" href="#" id="consult-mailto-link">✉️ ارسال ایمیل</a>
+</div>
+</div>
+<p class="text-[11px] text-slate-500 leading-relaxed">ایمیل فقط بعد از باز کردن نمایش داده می‌شه؛ برای ارسال، همون متن رو کپی کن یا از دکمهٔ ایمیل استفاده کن.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 <!-- COMMUNITY STORIES SECTION (NO "V2" BADGE, NAMED OR ANONYMOUS) -->
 <section class="py-12 border-t-2 border-ink bg-indigoBrand text-white" id="community-stories">
 <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -492,9 +554,9 @@
 </div>
 </section>
 <dialog aria-labelledby="story-title" id="story">
-<form class="p-5 sm:p-7 space-y-4 text-sm" id="story-form" method="dialog">
+<form class="p-5 sm:p-8 space-y-4 text-sm" id="story-form" method="dialog">
 <div class="flex justify-between items-center">
-<h2 class="font-black text-xl" id="story-title">داستانت چی بود؟</h2>
+<h2 class="font-black text-2xl" id="story-title">داستانت چی بود؟</h2>
 <button aria-label="بستن" class="brutal-btn rounded-xl bg-white w-9 h-9 text-xl" id="close-story" type="button">×</button>
 </div>
 <p class="rounded-xl bg-amber-100 p-3 leading-relaxed">چی می‌خواستی، بات چی گفت و آخرش کارت راه افتاد یا نه؟</p>
@@ -547,6 +609,23 @@
 </div>
 </section>
 </main>
+<!-- FLOATING CONSULTATION BOT (always visible on landing while scrolling) -->
+<a aria-label="مشاوره بگیر — رفتن به بخش مشاوره" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 no-print inline-flex flex-col items-center gap-1.5 group" href="#consultation" id="floating-consult-bot">
+<span class="consult-bubble bg-amberBrand text-ink text-xs font-black px-3 py-1.5 rounded-xl border-2 border-ink shadow-brutalSm whitespace-nowrap" id="floating-consult-bubble">مشاوره بگیر</span>
+<span class="consult-bot-shell bg-white border-2 border-ink rounded-2xl shadow-brutal flex items-center justify-center">
+<svg aria-hidden="true" class="w-10 h-10" height="44" stroke="#14141F" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 64 60" width="48">
+<ellipse cx="31" cy="54" fill="#14141F" opacity=".16" rx="16" ry="2" stroke="none"></ellipse>
+<g class="bot"><path d="M30 18V9"></path><circle cx="30" cy="7" fill="#FF4D4D" r="4"></circle>
+<path d="M22 40v8h-5m20-8v8h5M12 30l-7 7" fill="none"></path>
+<g class="wave"><path d="M46 31l10-8"></path><circle cx="56" cy="22" fill="#F59E0B" r="5"></circle></g>
+<rect fill="#8379ff" height="28" rx="9" width="39" x="10" y="15"></rect>
+<rect fill="#fff" height="17" rx="6" width="29" x="15" y="20"></rect>
+<path class="eyes" d="M22 26v3m14-3v3"></path><path d="M27 31q2 3 5 0" fill="none"></path>
+<g transform="rotate(-32 44 15)"><rect fill="#ffe6ac" height="8" rx="4" stroke-width="1.7" width="20" x="34" y="11"></rect><path d="M44 14v2m-1-1h2" stroke="#D91E36"></path></g>
+</g>
+</svg>
+</span>
+</a>
 </div>
 <!-- ========================================================= -->
 <!-- VIEW 2: DEDICATED QUICK ASSESSMENT PAGE (6 QUESTIONS)     -->
